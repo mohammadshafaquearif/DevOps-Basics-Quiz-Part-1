@@ -148,6 +148,7 @@
     state.armed = true;
     state.tripped = false;
     state.onTrip = onTrip;
+    openFrames = 0;
     lockConsole();
     document.body.classList.add("secure-mode");
   }
@@ -156,6 +157,7 @@
     state.armed = false;
     state.tripped = false;
     state.onTrip = null;
+    openFrames = 0;
     unlockConsole();
     keyCache = null;
   }

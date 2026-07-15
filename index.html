@@ -44,10 +44,14 @@
       <div class="badge danger">Security Alert</div>
       <h2>Inspect / DevTools Blocked</h2>
       <p>
-        Cheating tools were detected. This attempt has been locked and will be
-        submitted with a security flag.
+        Cheating tools were detected. This attempt has been auto-submitted with
+        a security flag. Close DevTools, then you can start a fresh attempt anytime
+        — there is no attempt limit.
       </p>
-      <button id="cheat-ack-btn" class="btn primary">Continue</button>
+      <div class="result-actions">
+        <button id="cheat-ack-btn" class="btn primary">View Score</button>
+        <button id="cheat-retry-btn" class="btn secondary">New Attempt</button>
+      </div>
     </div>
   </div>
 

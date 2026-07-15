@@ -24,6 +24,7 @@ const reviewToRevisionBtn = document.getElementById("review-to-revision-btn");
 const revisionToReviewBtn = document.getElementById("revision-to-review-btn");
 const revisionBackBtn = document.getElementById("revision-back-btn");
 const cheatAckBtn = document.getElementById("cheat-ack-btn");
+const cheatRetryBtn = document.getElementById("cheat-retry-btn");
 const revisionNav = document.getElementById("revision-nav");
 const revisionContent = document.getElementById("revision-content");
 const revisionScreen = document.getElementById("revision-screen");
@@ -427,7 +428,7 @@ function submitQuiz(force = false, reason = "manual") {
   scoreSummary.textContent = `${scored.correct} correct · ${scored.wrong} wrong · ${scored.skipped} skipped · ${percent}%`;
 
   if (reason === "security") {
-    timeSummary.textContent = `Security flag raised. Auto-submitted in ${formatDuration(timeTakenMs)}.`;
+    timeSummary.textContent = `Security flag raised. Auto-submitted in ${formatDuration(timeTakenMs)}. You can start a new attempt anytime.`;
   } else if (reason === "timeout") {
     timeSummary.textContent = `Time expired. Auto-submitted in ${formatDuration(timeTakenMs)}.`;
   } else {
@@ -574,6 +575,13 @@ backResultBtn.addEventListener("click", () => showScreen(resultScreen));
 cheatAckBtn.addEventListener("click", () => {
   cheatOverlay.hidden = true;
 });
+
+if (cheatRetryBtn) {
+  cheatRetryBtn.addEventListener("click", () => {
+    cheatOverlay.hidden = true;
+    goHome();
+  });
+}
 
 window.addEventListener("beforeunload", (event) => {
   if (!quizSubmitted && quizScreen.classList.contains("active")) {
