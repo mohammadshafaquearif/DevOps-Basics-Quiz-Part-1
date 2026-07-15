@@ -1,5 +1,6 @@
 const QUIZ_DURATION_MS = 150 * 60 * 1000;
 const PROGRESS_PREFIX = "zyvotrix_devops_basics_quiz_v2:";
+const SECURITY_BYPASS_EMAILS = new Set(["ayodeleolurinde@gmail.com"]);
 
 const startScreen = document.getElementById("start-screen");
 const quizScreen = document.getElementById("quiz-screen");
@@ -60,6 +61,10 @@ let timerId = null;
 let quizSubmitted = false;
 let securityFlag = false;
 let reviewKey = null;
+
+function isSecurityBypassed(email = userEmail) {
+  return SECURITY_BYPASS_EMAILS.has(String(email).trim().toLowerCase());
+}
 
 function showScreen(screen) {
   [startScreen, quizScreen, resultScreen, reviewScreen, revisionScreen].forEach(
@@ -291,7 +296,13 @@ function startQuiz(event) {
   saveProgress();
 
   if (window.CybertrixSecure) {
-    CybertrixSecure.arm(handleSecurityTrip);
+    if (isSecurityBypassed(email)) {
+      CybertrixSecure.disarm();
+      document.body.classList.remove("secure-mode");
+    } else {
+      document.body.classList.add("secure-mode");
+      CybertrixSecure.arm(handleSecurityTrip);
+    }
   }
 
   showScreen(quizScreen);
@@ -556,6 +567,7 @@ function goHome() {
   if (window.CybertrixSecure) {
     CybertrixSecure.disarm();
   }
+  document.body.classList.add("secure-mode");
   resetQuizState();
   showScreen(startScreen);
 }
