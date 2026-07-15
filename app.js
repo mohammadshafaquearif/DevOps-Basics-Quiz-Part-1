@@ -1,5 +1,5 @@
-const QUIZ_DURATION_MS = 100 * 60 * 1000;
-const PROGRESS_PREFIX = "zyvotrix_devops_basics_quiz_v1:";
+const QUIZ_DURATION_MS = 150 * 60 * 1000;
+const PROGRESS_PREFIX = "zyvotrix_devops_basics_quiz_v2:";
 
 const startScreen = document.getElementById("start-screen");
 const quizScreen = document.getElementById("quiz-screen");
