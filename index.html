@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self' https://cdnjs.cloudflare.com; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:;"
+  />
+  <title>Zyvotrix — DevOps Basics Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="secure-mode">
+  <canvas id="cyber-canvas"></canvas>
+  <div class="bg-grid"></div>
+  <div class="liquid-blob blob-a"></div>
+  <div class="liquid-blob blob-b"></div>
+  <div class="liquid-blob blob-c"></div>
+
+  <footer class="site-watermark" aria-label="Engineered by Mohammad Shafaque Arif">
+    Engineered by Mohammad Shafaque Arif
+  </footer>
+
+  <header class="site-header">
+    <div class="brand">
+      <img
+        src="assets/zyvotrix-logo.png"
+        alt="Zyvotrix"
+        class="brand-logo"
+      />
+      <span class="brand-name">Zyvotrix</span>
+    </div>
+    <div class="header-tag">DevOps Basics · MCQ Test</div>
+  </header>
+
+  <div id="cheat-overlay" class="cheat-overlay" hidden>
+    <div class="cheat-panel card">
+      <div class="badge danger">Security Alert</div>
+      <h2>Inspect / DevTools Blocked</h2>
+      <p>
+        Cheating tools were detected. This attempt has been locked and will be
+        submitted with a security flag.
+      </p>
+      <button id="cheat-ack-btn" class="btn primary">Continue</button>
+    </div>
+  </div>
+
+  <!-- Start Screen -->
+  <section id="start-screen" class="screen active">
+    <div class="card hero-card float-in">
+      <h1>DevOps Basics Quiz</h1>
+      <p class="subtitle">
+        50 questions · 5 marks each · Total <strong>250 marks</strong> ·
+        <strong>100 minutes</strong>
+      </p>
+
+      <div class="pill-row">
+        <span class="pill">Submit anytime</span>
+        <span class="pill">Auto-save by name + email</span>
+        <span class="pill">Fast-track revision after submit</span>
+      </div>
+
+      <form id="start-form" class="start-form" novalidate autocomplete="off">
+        <div class="field">
+          <label for="user-name">Full Name</label>
+          <input id="user-name" type="text" placeholder="Enter your full name" required />
+        </div>
+        <div class="field">
+          <label for="user-email">Email</label>
+          <input id="user-email" type="email" placeholder="Enter your email" required />
+        </div>
+        <p id="form-error" class="form-error" hidden></p>
+        <button type="submit" class="btn primary full">
+          Start Quiz <span class="btn-arrow">→</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Quiz Screen -->
+  <section id="quiz-screen" class="screen quiz-layout">
+    <header class="quiz-header card compact">
+      <div class="top-bar">
+        <div class="user-chip" id="active-user-name"></div>
+        <div id="timer" class="timer">100:00</div>
+      </div>
+      <div class="progress-meta">
+        <span id="question-counter">Question 1 / 50</span>
+        <span id="attempted-count">Attempted: 0 / 50</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <div class="quiz-body">
+      <div class="quiz-main">
+        <div class="card question-card float-in">
+          <div class="question-top">
+            <span class="marks-pill">5 marks</span>
+            <button id="flag-btn" type="button" class="btn flag-btn">Flag</button>
+          </div>
+          <h2 id="question-text"></h2>
+          <div id="options" class="options"></div>
+          <div class="nav-row">
+            <button id="prev-btn" class="btn ghost" disabled>Previous</button>
+            <button id="next-btn" class="btn secondary">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="quiz-sidebar">
+        <div class="card sidebar-card">
+          <h3 class="sidebar-title">Questions</h3>
+          <div class="map-legend">
+            <span><i class="dot current"></i> Current</span>
+            <span><i class="dot answered"></i> Attempted</span>
+            <span><i class="dot flagged"></i> Flagged</span>
+            <span><i class="dot pending"></i> Pending</span>
+          </div>
+          <div class="question-map" id="question-map"></div>
+          <div class="submit-bar">
+            <p id="submit-hint" class="submit-hint ready">
+              You can submit anytime — even with unanswered questions.
+            </p>
+            <button id="submit-btn" class="btn primary full">
+              Submit Quiz <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Result Screen -->
+  <section id="result-screen" class="screen">
+    <div class="card result-card float-in">
+      <div class="badge">Results</div>
+      <h1>Your Score</h1>
+      <p id="result-user" class="result-user"></p>
+      <div class="score-ring">
+        <div class="score-orb">
+          <span id="score-value">0</span>
+          <span class="score-total" id="score-total">/ 250</span>
+        </div>
+      </div>
+      <p id="score-summary" class="subtitle"></p>
+      <p id="time-summary" class="time-summary"></p>
+      <div class="result-actions">
+        <button id="review-btn" class="btn primary">Review Answers</button>
+        <button id="revision-btn" class="btn secondary">Fast-Track Revision</button>
+        <button id="retry-btn" class="btn ghost">New Attempt</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Review Screen -->
+  <section id="review-screen" class="screen">
+    <div class="review-header">
+      <h1>Answer Review</h1>
+      <div class="header-actions">
+        <button id="review-to-revision-btn" class="btn secondary">Fast-Track Revision</button>
+        <button id="back-result-btn" class="btn ghost">Back to Score</button>
+      </div>
+    </div>
+    <div id="review-list" class="review-list"></div>
+  </section>
+
+  <!-- Fast-Track Revision Screen -->
+  <section id="revision-screen" class="screen revision-layout">
+    <div class="review-header">
+      <div>
+        <h1>Fast-Track Revision</h1>
+        <p class="revision-tagline">Read once · Lock it in · Crush it next time</p>
+      </div>
+      <div class="header-actions">
+        <button id="revision-to-review-btn" class="btn secondary">Answer Review</button>
+        <button id="revision-back-btn" class="btn ghost">Back to Score</button>
+      </div>
+    </div>
+
+    <div class="revision-intro card">
+      <p>
+        This is your <strong>memory boost sheet</strong> — every topic from the quiz,
+        compressed into sticky command patterns. Read each card aloud once, then
+        glance at the memory tip. Your brain remembers stories and patterns better
+        than random flags.
+      </p>
+    </div>
+
+    <nav class="revision-nav card" id="revision-nav"></nav>
+    <div id="revision-content" class="revision-content"></div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="questions.js"></script>
+  <script src="revision.js"></script>
+  <script src="scene.js"></script>
+  <script src="secure.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
